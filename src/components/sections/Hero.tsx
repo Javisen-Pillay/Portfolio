@@ -1,4 +1,6 @@
 import { ArrowRight, Code2 } from 'lucide-react'
+import { profile } from '../../data/profile'
+import ResumeButton from '../ui/ResumeButton'
 
 export default function Hero() {
   return (
@@ -11,11 +13,11 @@ export default function Hero() {
       </p>
 
       <h1 className="text-5xl font-bold md:text-7xl">
-        Javisen Pillay
+        {profile.name}
       </h1>
 
       <h2 className="mt-5 text-2xl text-[var(--accent)]">
-        Software Engineering & AI
+        {profile.title}
       </h2>
 
       <p className="mt-6 max-w-xl leading-8 text-[var(--muted)]">
@@ -27,17 +29,19 @@ export default function Hero() {
       <div className="mt-8 flex flex-wrap gap-4">
         <a
           href="#projects"
-          className="flex items-center gap-2 rounded-lg bg-blue-600 px-5 py-3 text-white"
+          className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-5 py-3 text-white"
         >
           View Projects
           <ArrowRight size={18} />
         </a>
 
+        <ResumeButton />
+
         <a
-          href="https://github.com/Javisen-Pillay"
+          href={profile.github}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center gap-2 rounded-lg border border-[var(--border)] px-5 py-3"
+          className="inline-flex items-center gap-2 rounded-lg border border-[var(--border)] px-5 py-3"
         >
           <Code2 size={18} />
           GitHub
