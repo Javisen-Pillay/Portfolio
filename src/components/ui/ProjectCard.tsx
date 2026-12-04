@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import { useState } from 'react'
 import {
   Code2,
@@ -15,6 +16,7 @@ interface ProjectCardProps {
 export default function ProjectCard({
   project,
 }: ProjectCardProps) {
+  const { t } = useTranslation()
   const [expanded, setExpanded] = useState(false)
 
   return (
@@ -23,7 +25,7 @@ export default function ProjectCard({
       {project.image && (
         <img
           src={project.image}
-          alt={`${project.title} screenshot`}
+          alt={`${project.title} — ${t('extra.screenshot')}`}
           className="aspect-video w-full object-cover"
           loading="lazy"
         />
@@ -35,7 +37,7 @@ export default function ProjectCard({
         </h3>
 
         <p className="mt-3 text-sm leading-7 text-[var(--muted)]">
-          {project.description}
+          {t(`projectData.${project.id}.description`, { defaultValue: project.description })}
         </p>
 
         <div className="mt-5 flex flex-wrap gap-2">
@@ -52,16 +54,16 @@ export default function ProjectCard({
         {expanded && (
           <div className="mt-6 border-t border-[var(--border)] pt-5">
             <p className="text-sm leading-7 text-[var(--muted)]">
-              {project.details}
+              {t(`projectData.${project.id}.details`, { defaultValue: project.details })}
             </p>
 
             <h4 className="mb-3 mt-5 font-semibold">
-              Key Features
+              {t('extra.features')}
             </h4>
 
             <ul className="list-disc space-y-2 pl-5 text-sm text-[var(--muted)]">
-              {project.features.map(feature => (
-                <li key={feature}>{feature}</li>
+              {project.features.map((feature, index) => (
+                <li key={feature}>{t(`projectData.${project.id}.features.${index}`, { defaultValue: feature })}</li>
               ))}
             </ul>
           </div>
@@ -73,7 +75,7 @@ export default function ProjectCard({
           aria-expanded={expanded}
           className="mt-6 flex items-center gap-2 text-sm font-medium text-[var(--accent)]"
         >
-          {expanded ? 'Show less' : 'View details'}
+          {expanded ? t('extra.less') : t('extra.details')}
 
           {expanded
             ? <ChevronUp size={16} />
@@ -89,7 +91,7 @@ export default function ProjectCard({
               className="flex items-center gap-2 rounded-lg border border-[var(--border)] px-4 py-2 text-sm"
             >
               <Code2 size={16} />
-              Source Code
+              {t('common.sourceCode')}
             </a>
           )}
 
@@ -101,7 +103,7 @@ export default function ProjectCard({
               className="flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-sm text-white"
             >
               <ExternalLink size={16} />
-              Live Demo
+              {t('common.liveDemo')}
             </a>
           )}
         </div>

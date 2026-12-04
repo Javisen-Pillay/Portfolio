@@ -1,16 +1,18 @@
+import { useTranslation } from 'react-i18next'
 import { Briefcase, Calendar, MapPin } from 'lucide-react'
 import { experiences } from '../../data/experience'
 import SectionHeading from '../ui/SectionHeading'
 
 export default function Experience() {
+  const { t } = useTranslation()
   return (
     <section
       id="experience"
-      className="mx-auto max-w-6xl px-6 py-24"
+      className="mx-auto max-w-6xl px-6 py-6"
     >
       <SectionHeading
-        title="Professional Experience"
-        subtitle="My experience building software in professional environments."
+        title={t('experience.title')}
+        subtitle={t('experience.subtitle')}
       />
 
       <div className="ml-3 space-y-8 border-l border-[var(--border)] pl-8">
@@ -24,32 +26,32 @@ export default function Experience() {
             </div>
 
             <h3 className="text-xl font-semibold">
-              {experience.role}
+              {t(`experienceData.${experience.id}.role`, { defaultValue: experience.role })}
             </h3>
 
             <p className="mt-1 font-medium text-[var(--accent)]">
-              {experience.company}
+              {t(`experienceData.${experience.id}.company`, { defaultValue: experience.company })}
             </p>
 
             <div className="mt-4 flex flex-wrap gap-4 text-sm text-[var(--muted)]">
               <span className="flex items-center gap-2">
                 <Calendar size={15} />
-                {experience.period}
+                {t(`experienceData.${experience.id}.period`, { defaultValue: experience.period })}
               </span>
 
               <span className="flex items-center gap-2">
                 <MapPin size={15} />
-                {experience.location}
+                {t(`experienceData.${experience.id}.location`, { defaultValue: experience.location })}
               </span>
             </div>
 
             <p className="mt-5 leading-7 text-[var(--muted)]">
-              {experience.description}
+              {t(`experienceData.${experience.id}.description`, { defaultValue: experience.description })}
             </p>
 
             <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-6 text-[var(--muted)]">
-              {experience.achievements.map(achievement => (
-                <li key={achievement}>{achievement}</li>
+              {experience.achievements.map((achievement, index) => (
+                <li key={achievement}>{t(`experienceData.${experience.id}.achievements.${index}`, { defaultValue: achievement })}</li>
               ))}
             </ul>
 

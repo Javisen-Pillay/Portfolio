@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import {
   Mail,
   Code2,
@@ -10,22 +11,23 @@ import SectionHeading from '../ui/SectionHeading'
 import ResumeButton from '../ui/ResumeButton'
 
 export default function Contact() {
+  const { t } = useTranslation()
   const contacts = [
     {
       title: 'GitHub',
-      description: 'Explore my projects and source code.',
+      description: t('contact.github'),
       href: profile.github,
       icon: Code2,
     },
     {
       title: 'LinkedIn',
-      description: 'Connect with me professionally.',
+      description: t('contact.linkedin'),
       href: profile.linkedin,
       icon: Briefcase,
     },
     {
-      title: 'Email',
-      description: 'Get in touch about opportunities.',
+      title: t('extra.email'),
+      description: t('contact.email'),
       href: profile.email ? `mailto:${profile.email}` : '',
       icon: Mail,
     },
@@ -34,11 +36,11 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="mx-auto max-w-6xl px-6 py-24"
+      className="mx-auto max-w-6xl px-6 py-6"
     >
       <SectionHeading
-        title="Let's Connect"
-        subtitle="I'm always interested in learning, collaborating and exploring new opportunities."
+        title={t('contact.title')}
+        subtitle={t('contact.subtitle')}
       />
 
       <div className="grid gap-5 md:grid-cols-3">

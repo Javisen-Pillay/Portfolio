@@ -1,5 +1,7 @@
 import { useState } from 'react'
 import { Moon, Sun, Menu, X } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
+import LanguageSwitch from '../ui/LanguageSwitch'
 
 interface NavbarProps {
   theme: 'light' | 'dark'
@@ -7,10 +9,10 @@ interface NavbarProps {
 }
 
 const links = [
-  { label: 'Experience', href: '#experience' },
-  { label: 'Projects', href: '#projects' },
-  { label: 'Skills', href: '#skills' },
-  { label: 'Contact', href: '#contact' },
+  { key: 'experience', href: '#experience' },
+  { key: 'projects', href: '#projects' },
+  { key: 'skills', href: '#skills' },
+  { key: 'contact', href: '#contact' },
 ]
 
 export default function Navbar({
@@ -18,16 +20,13 @@ export default function Navbar({
   toggleTheme,
 }: NavbarProps) {
   const [menuOpen, setMenuOpen] = useState(false)
+  const { t, i18n } = useTranslation()
+  const isFrench = i18n.language.startsWith('fr')
 
   return (
     <header className="sticky top-0 z-50 border-b border-[var(--border)] bg-[var(--background)]">
-
       <nav className="mx-auto flex h-20 max-w-6xl items-center justify-between px-6">
-
-        <a
-          href="#home"
-          className="text-2xl font-bold tracking-tight"
-        >
+        <a href="#home" className="text-2xl font-bold">
           JP<span className="text-[var(--accent)]">.</span>
         </a>
 
@@ -38,34 +37,38 @@ export default function Navbar({
               href={link.href}
               className="text-sm font-medium text-[var(--muted)] transition-colors hover:text-[var(--accent)]"
             >
-              {link.label}
+              {t(`nav.${link.key}`)}
             </a>
           ))}
         </div>
 
         <div className="flex items-center gap-3">
+          <LanguageSwitch />
 
           <button
             onClick={toggleTheme}
-            aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
-            className="rounded-lg border border-[var(--border)] p-2.5 transition-colors hover:text-[var(--accent)]"
+            aria-label={isFrench
+              ? 'Changer le thème'
+              : 'Change theme'}
+            className="rounded-lg border border-[var(--border)] p-2.5 hover:text-[var(--accent)]"
           >
-            {theme === 'dark' ? (
-              <Sun size={18} />
-            ) : (
-              <Moon size={18} />
-            )}
+            {theme === 'dark'
+              ? <Sun size={18} />
+              : <Moon size={18} />}
           </button>
 
           <button
             onClick={() => setMenuOpen(!menuOpen)}
-            aria-label="Toggle navigation menu"
             aria-expanded={menuOpen}
+            aria-label={isFrench
+              ? 'Menu de navigation'
+              : 'Navigation menu'}
             className="rounded-lg p-2 md:hidden"
           >
-            {menuOpen ? <X size={24} /> : <Menu size={24} />}
+            {menuOpen
+              ? <X size={24} />
+              : <Menu size={24} />}
           </button>
-
         </div>
       </nav>
 
@@ -78,12 +81,11 @@ export default function Navbar({
               onClick={() => setMenuOpen(false)}
               className="block py-3 text-sm text-[var(--muted)] hover:text-[var(--accent)]"
             >
-              {link.label}
+              {t(`nav.${link.key}`)}
             </a>
           ))}
         </div>
       )}
-
     </header>
   )
 }

@@ -1,0 +1,118 @@
+{
+  "nav": {
+    "experience": "Expérience",
+    "projects": "Projets",
+    "skills": "Compétences",
+    "contact": "Contact"
+  },
+  "hero": {
+    "greeting": "Salut, moi c'est",
+    "title": "Génie logiciel et IA",
+    "intro1": "Je suis étudiant en génie logiciel à l’Université d’Ottawa, passionné par l’intelligence artificielle, le développement full-stack et les technologies émergentes.",
+    "intro2": "J’aime explorer comment la technologie peut résoudre des problèmes concrets et développer des logiciels intelligents, intuitifs et utiles. Je suis toujours curieux d’apprendre, d’expérimenter et de relever de nouveaux défis.",
+    "intro3": "N’hésitez pas à me contacter pour échanger sur l’IA, le développement logiciel ou tout autre sujet lié à la technologie !",
+    "viewProjects": "Voir mes projets"
+  },
+  "common": {
+    "resume": "Télécharger mon CV",
+    "backToTop": "Retour en haut",
+    "sourceCode": "Code source",
+    "liveDemo": "Démo en ligne",
+    "showMore": "Voir plus",
+    "showLess": "Voir moins"
+  },
+  "experience": {
+    "title": "Expérience professionnelle",
+    "subtitle": "Mon expérience en développement logiciel dans des environnements professionnels."
+  },
+  "projects": {
+    "title": "Projets",
+    "subtitle": "Une sélection de mes projets personnels.",
+    "all": "Tous",
+    "empty": "D’autres projets à venir."
+  },
+  "skills": {
+    "title": "Compétences techniques",
+    "subtitle": "Les technologies et outils que j’utilise.",
+    "search": "Rechercher une compétence...",
+    "empty": "Aucune compétence correspondante."
+  },
+  "contact": {
+    "title": "Restons en contact",
+    "subtitle": "Je suis toujours intéressé par de nouvelles opportunités d’apprentissage et de collaboration.",
+    "github": "Découvrez mes projets et mon code source.",
+    "linkedin": "Connectons-nous professionnellement.",
+    "email": "Contactez-moi pour discuter d’opportunités."
+  },
+  "laptop": {
+    "degree": "B.Sc.A. en génie logiciel",
+    "university": "Université d’Ottawa",
+    "interests": "IA · LOGICIEL · CLOUD"
+  },
+  "footer": {
+    "builtWith": "Développé avec React et TypeScript."
+  },
+  "categories": {
+    "All": "Tous",
+    "AI": "IA",
+    "Full Stack": "Full Stack",
+    "Machine Learning": "Apprentissage automatique",
+    "Cloud & DevOps": "Cloud et DevOps",
+    "Programming Languages": "Langages de programmation",
+    "Artificial Intelligence": "Intelligence artificielle",
+    "Frontend Development": "Développement frontend",
+    "Backend Development": "Développement backend",
+    "Databases": "Bases de données",
+    "Testing & Development Tools": "Tests et outils de développement"
+  },
+  "extra": {
+    "features": "Fonctionnalités principales",
+    "details": "Voir les détails",
+    "less": "Voir moins",
+    "screenshot": "capture d’écran",
+    "searchLabel": "Rechercher des compétences techniques",
+    "clearSearch": "Effacer la recherche",
+    "email": "Courriel",
+    "footerNav": "Navigation de pied de page",
+    "rights": "Tous droits réservés."
+  },
+  "experienceData": {
+    "1": {
+      "role": "Stagiaire en génie logiciel",
+      "location": "Maurice",
+      "period": "Mai 2025 – Août 2025",
+      "description": "Développement de solutions logicielles internes visant à améliorer les processus opérationnels.",
+      "achievements": [
+        "Développement d’une application de gestion de l’arrivée et du départ des employés.",
+        "Implémentation de la validation côté serveur et des opérations de base de données.",
+        "Développement de fonctionnalités de génération automatique de PDF."
+      ]
+    },
+    "2": {
+      "company": "Université d’Ottawa – ILOB",
+      "role": "Développeur full-stack",
+      "location": "Canada",
+      "period": "Janvier 2024 – Juin 2025",
+      "description": "Participation au développement d’une application mobile encourageant la prise de risques linguistiques.",
+      "achievements": [
+        "Développement de défis interactifs et de fonctionnalités de classement.",
+        "Implémentation des profils utilisateurs, des objectifs et du suivi de la progression.",
+        "Développement de fonctionnalités frontend et backend."
+      ]
+    }
+  },
+  "projectData": {
+    "1": {
+      "description": "Une application d’intelligence artificielle multi-agents qui génère des itinéraires de voyage personnalisés.",
+      "details": "Une application IA de bout en bout utilisant des agents spécialisés pour rechercher des destinations, recommander des activités, estimer les budgets et générer des itinéraires personnalisés.",
+      "features": [
+        "Orchestration multi-agents",
+        "Génération augmentée par récupération (RAG)",
+        "Estimation budgétaire avec MCP",
+        "Génération d’itinéraires personnalisés",
+        "Tests automatisés et CI/CD",
+        "Déploiement cloud"
+      ]
+    }
+  }
+}

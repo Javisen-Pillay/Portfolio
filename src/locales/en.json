@@ -1,0 +1,79 @@
+{
+  "nav": {
+    "experience": "Experience",
+    "projects": "Projects",
+    "skills": "Skills",
+    "contact": "Contact"
+  },
+  "hero": {
+    "greeting": "Hey, I'm",
+    "title": "Software Engineering & AI",
+    "intro1": "I'm a Software Engineering student at the University of Ottawa with a passion for artificial intelligence, full-stack development, and emerging technologies.",
+    "intro2": "I enjoy exploring how technology can solve real-world problems and building software that is intelligent, intuitive, and meaningful. I'm always curious to learn, experiment, and take on new challenges.",
+    "intro3": "Feel free to connect with me — I'd love to talk about AI, software development, or anything tech-related!",
+    "viewProjects": "View Projects"
+  },
+  "common": {
+    "resume": "Download Resume",
+    "backToTop": "Back to top",
+    "sourceCode": "Source Code",
+    "liveDemo": "Live Demo",
+    "showMore": "Show More",
+    "showLess": "Show Less"
+  },
+  "experience": {
+    "title": "Professional Experience",
+    "subtitle": "My experience building software in professional environments."
+  },
+  "projects": {
+    "title": "Projects",
+    "subtitle": "A selection of my personal software projects.",
+    "all": "All",
+    "empty": "More projects coming soon."
+  },
+  "skills": {
+    "title": "Technical Skills",
+    "subtitle": "Technologies and tools I work with.",
+    "search": "Search skills...",
+    "empty": "No matching skills found."
+  },
+  "contact": {
+    "title": "Let's Connect",
+    "subtitle": "I'm always interested in learning, collaborating and exploring new opportunities.",
+    "github": "Explore my projects and source code.",
+    "linkedin": "Connect with me professionally.",
+    "email": "Get in touch about opportunities."
+  },
+  "laptop": {
+    "degree": "B.A.Sc. Software Engineering",
+    "university": "University of Ottawa",
+    "interests": "AI · SOFTWARE · CLOUD"
+  },
+  "footer": {
+    "builtWith": "Built with React & TypeScript."
+  },
+  "categories": {
+    "All": "All",
+    "AI": "AI",
+    "Full Stack": "Full Stack",
+    "Machine Learning": "Machine Learning",
+    "Cloud & DevOps": "Cloud & DevOps",
+    "Programming Languages": "Programming Languages",
+    "Artificial Intelligence": "Artificial Intelligence",
+    "Frontend Development": "Frontend Development",
+    "Backend Development": "Backend Development",
+    "Databases": "Databases",
+    "Testing & Development Tools": "Testing & Development Tools"
+  },
+  "extra": {
+    "features": "Key Features",
+    "details": "View details",
+    "less": "Show less",
+    "screenshot": "screenshot",
+    "searchLabel": "Search technical skills",
+    "clearSearch": "Clear search",
+    "email": "Email",
+    "footerNav": "Footer navigation",
+    "rights": "All rights reserved."
+  }
+}
