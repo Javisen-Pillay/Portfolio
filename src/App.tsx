@@ -12,12 +12,15 @@ export default function App() {
 
   return (
     <div className="min-h-screen">
-      <Navbar
+      <a href="#main-content" className="skip-link">
+          Skip to content / Aller au contenu
+        </a>
+        <Navbar
         theme={theme}
         toggleTheme={toggleTheme}
       />
 
-      <main>
+      <main id="main-content" tabIndex={-1}>
         <Hero />
         <Experience />
         <Projects />

@@ -65,3 +65,71 @@ button {
     transition: none;
   }
 }
+
+/* Responsive improvements */
+
+html {
+  overflow-x: clip;
+}
+
+img {
+  max-width: 100%;
+}
+
+@media (max-width: 640px) {
+  html {
+    scroll-padding-top: 85px;
+  }
+
+  main section {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  #home {
+    padding-top: 28px;
+    padding-bottom: 12px;
+    gap: 16px;
+  }
+
+  #home h1 {
+    font-size: 2.25rem;
+    line-height: 1.15;
+    overflow-wrap: break-word;
+  }
+
+  #experience article {
+    padding: 16px;
+  }
+
+  #experience .border-l {
+    padding-left: 20px;
+  }
+
+  #experience article > div.absolute {
+    left: -33px;
+  }
+
+  #projects,
+  #skills,
+  #contact,
+  #experience {
+    padding-top: 20px;
+    padding-bottom: 20px;
+  }
+}
+
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 100;
+  padding: 12px 20px;
+  border-radius: 8px;
+  background: #2563eb;
+  color: white;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
