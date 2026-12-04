@@ -8,10 +8,6 @@ export default function Hero() {
       id="home"
       className="mx-auto flex min-h-[80vh] max-w-6xl flex-col justify-center px-6 py-20"
     >
-      <p className="mb-4 text-sm font-medium text-[var(--accent)]">
-        Welcome to my portfolio
-      </p>
-
       <h1 className="text-5xl font-bold md:text-7xl">
         {profile.name}
       </h1>
@@ -20,10 +16,13 @@ export default function Hero() {
         {profile.title}
       </h2>
 
-      <p className="mt-6 max-w-xl leading-8 text-[var(--muted)]">
-        Software engineering student passionate about
-        artificial intelligence, full-stack development
-        and building meaningful software solutions.
+      <p className="mt-6 max-w-2xl leading-8 text-[var(--muted)]">
+        I'm a software engineering student at the University
+        of Ottawa, originally from Mauritius, with professional
+        experience in full-stack development and a strong
+        interest in artificial intelligence and cloud computing.
+        I enjoy learning new technologies and building software
+        that solves real-world problems.
       </p>
 
       <div className="mt-8 flex flex-wrap gap-4">
