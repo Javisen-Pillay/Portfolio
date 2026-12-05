@@ -184,21 +184,21 @@ describe('Contact', () => {
 })
 
 describe('Developer laptop', () => {
-  it('displays the university badge', () => {
+  it('displays the interests badge', () => {
     render(<DeveloperLaptop />)
 
     expect(screen.getByText(
-      'University of Ottawa'
+      'AI · SOFTWARE · CLOUD'
     )).toBeInTheDocument()
   })
 
-  it('translates the university badge', async () => {
+  it('translates the interests badge', async () => {
     await i18n.changeLanguage('fr')
 
     render(<DeveloperLaptop />)
 
     expect(screen.getByText(
-      'Université d’Ottawa'
+      'IA · LOGICIEL · CLOUD'
     )).toBeInTheDocument()
   })
 

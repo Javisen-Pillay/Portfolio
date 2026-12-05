@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { useEffect, useState } from 'react'
-import { GraduationCap, Sparkles } from 'lucide-react'
+import { Sparkles } from 'lucide-react'
 import './DeveloperLaptop.css'
 
 const englishCode = `const developer = {
@@ -115,14 +115,6 @@ export default function DeveloperLaptop() {
         </div>
       </div>
 
-      <div className="laptop-badge degree-badge">
-        <GraduationCap size={25} />
-
-        <div>
-          <strong>{t('laptop.degree')}</strong>
-          <p>{t('laptop.university')}</p>
-        </div>
-      </div>
     </div>
   )
 }
