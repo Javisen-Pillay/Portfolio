@@ -63,7 +63,9 @@
     "Frontend Development": "Développement frontend",
     "Backend Development": "Développement backend",
     "Databases": "Bases de données",
-    "Testing & Development Tools": "Tests et outils de développement"
+    "Testing & Development Tools": "Tests et outils de développement",
+    "Machine Learning & Deep Learning": "Apprentissage automatique et profond",
+    "MLOps & Document Processing": "MLOps et traitement documentaire"
   },
   "extra": {
     "features": "Fonctionnalités principales",
@@ -103,15 +105,34 @@
   },
   "projectData": {
     "1": {
-      "description": "Une application d’intelligence artificielle multi-agents qui génère des itinéraires de voyage personnalisés.",
-      "details": "Une application IA de bout en bout utilisant des agents spécialisés pour rechercher des destinations, recommander des activités, estimer les budgets et générer des itinéraires personnalisés.",
+      "description": "Une application IA multi-agents qui génère des itinéraires de voyage personnalisés.",
+      "details": "Une plateforme de planification de voyages combinant des agents spécialisés, la génération augmentée par récupération et des outils externes pour rechercher des destinations, estimer les budgets et personnaliser les itinéraires.",
       "features": [
-        "Orchestration multi-agents",
-        "Génération augmentée par récupération (RAG)",
+        "Orchestration multi-agents avec LangGraph",
+        "Génération augmentée par récupération avec Qdrant",
         "Estimation budgétaire avec MCP",
-        "Génération d’itinéraires personnalisés",
-        "Tests automatisés et CI/CD",
-        "Déploiement cloud"
+        "Évaluation des modèles de langage avec DeepEval",
+        "API REST et authentification JWT",
+        "Intégration de PostgreSQL",
+        "Tests automatisés et intégration continue",
+        "Déploiement cloud conteneurisé"
+      ]
+    },
+    "2": {
+      "description": "Une plateforme intelligente de classification documentaire combinant OCR, apprentissage automatique et adaptation de modèles Transformers.",
+      "details": "Une application d’apprentissage automatique de bout en bout qui extrait le texte des PDF, des images et des documents numérisés avant de les classifier à l’aide de quatre modèles entraînés indépendamment. Elle intègre le versionnement des données, le suivi des expériences, l’évaluation des modèles et le déploiement cloud.",
+      "features": [
+        "Extraction de texte par OCR à partir de PDF et d’images",
+        "Quatre modèles de classification entraînés indépendamment",
+        "Adaptation de DistilBERT avec LoRA",
+        "Jeu de données synthétiques de 10 000 documents et 150 modèles de documents",
+        "Exactitude de 99,76 % sur le jeu de test synthétique pour le modèle optimisé",
+        "Optimisation des hyperparamètres avec Optuna",
+        "Suivi des expériences avec MLflow",
+        "Versionnement des données avec DVC",
+        "Comparaison interactive des modèles et analyse documentaire",
+        "67 tests automatisés frontend et backend",
+        "Déploiement cloud conteneurisé"
       ]
     }
   }

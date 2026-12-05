@@ -63,7 +63,9 @@
     "Frontend Development": "Frontend Development",
     "Backend Development": "Backend Development",
     "Databases": "Databases",
-    "Testing & Development Tools": "Testing & Development Tools"
+    "Testing & Development Tools": "Testing & Development Tools",
+    "Machine Learning & Deep Learning": "Machine Learning & Deep Learning",
+    "MLOps & Document Processing": "MLOps & Document Processing"
   },
   "extra": {
     "features": "Key Features",

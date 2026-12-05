@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest'
-import { render, screen } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import i18n from '../i18n'
 
@@ -12,6 +12,17 @@ import LanguageSwitch from '../components/ui/LanguageSwitch'
 beforeEach(async () => {
   await i18n.changeLanguage('en')
 })
+
+function getProjectCard(name: string) {
+  const heading = screen.getByRole('heading', { name })
+  const card = heading.closest('article')
+
+  if (!card) {
+    throw new Error(`Project card not found: ${name}`)
+  }
+
+  return within(card)
+}
 
 describe('Portfolio', () => {
   it('displays the professional title', () => {
@@ -38,6 +49,13 @@ describe('Portfolio', () => {
     })).toBeInTheDocument()
   })
 
+  it('displays Papertrail', () => {
+    render(<Projects />)
+    expect(screen.getByRole('heading', {
+      name: 'Papertrail'
+    })).toBeInTheDocument()
+  })
+
   it('filters AI projects', async () => {
     const user = userEvent.setup()
     render(<Projects />)
@@ -47,29 +65,98 @@ describe('Portfolio', () => {
     }))
 
     expect(screen.getByText('TripPlanner')).toBeInTheDocument()
+    expect(screen.getByText('Papertrail')).toBeInTheDocument()
+  })
+
+  it('filters machine learning projects', async () => {
+    const user = userEvent.setup()
+    render(<Projects />)
+
+    await user.click(screen.getByRole('button', {
+      name: 'Machine Learning'
+    }))
+
+    expect(screen.getByText('Papertrail')).toBeInTheDocument()
+    expect(screen.queryByText('TripPlanner')).not.toBeInTheDocument()
   })
 
   it('expands project details', async () => {
     const user = userEvent.setup()
     render(<Projects />)
 
-    await user.click(screen.getByRole('button', {
+    const card = getProjectCard('TripPlanner')
+
+    await user.click(card.getByRole('button', {
       name: /view details/i
     }))
 
-    expect(screen.getByText('Key Features')).toBeInTheDocument()
+    expect(card.getByText('Key Features')).toBeInTheDocument()
+  })
+
+  it('expands Papertrail project details', async () => {
+    const user = userEvent.setup()
+    render(<Projects />)
+
+    const card = getProjectCard('Papertrail')
+
+    await user.click(card.getByRole('button', {
+      name: /view details/i
+    }))
+
+    expect(card.getByText('Key Features')).toBeInTheDocument()
+
+    expect(
+      card.getByText('DistilBERT fine-tuning with LoRA')
+    ).toBeInTheDocument()
   })
 
   it('provides a live demo link', () => {
     render(<Projects />)
-    expect(screen.getByRole('link', {
+
+    expect(getProjectCard('TripPlanner').getByRole('link', {
       name: /live demo/i
-    })).toHaveAttribute('href', 'https://trip-planner-aoj.pages.dev')
+    })).toHaveAttribute(
+      'href',
+      'https://trip-planner-aoj.pages.dev'
+    )
+  })
+
+  it('provides the Papertrail live demo link', () => {
+    render(<Projects />)
+
+    expect(getProjectCard('Papertrail').getByRole('link', {
+      name: /live demo/i
+    })).toHaveAttribute(
+      'href',
+      'https://papertrail-8jt.pages.dev'
+    )
   })
 
   it('displays technical skills', () => {
     render(<Skills />)
     expect(screen.getByText('Python')).toBeInTheDocument()
+  })
+
+  it('displays machine learning and MLOps skills', () => {
+    render(<Skills />)
+
+    const skills = [
+      'PyTorch',
+      'Scikit-learn',
+      'Hugging Face',
+      'DistilBERT',
+      'LoRA',
+      'MLflow',
+      'DVC',
+      'Optuna',
+      'Tesseract OCR',
+      'Pandas',
+      'NumPy',
+    ]
+
+    for (const skill of skills) {
+      expect(screen.getByText(skill)).toBeInTheDocument()
+    }
   })
 
   it('searches technical skills', async () => {
@@ -86,7 +173,10 @@ describe('Portfolio', () => {
     const user = userEvent.setup()
     render(<Skills />)
 
-    await user.type(screen.getByRole('searchbox'), 'unknowntechnology')
+    await user.type(
+      screen.getByRole('searchbox'),
+      'unknowntechnology'
+    )
 
     expect(screen.getByRole('status')).toBeInTheDocument()
   })
@@ -105,6 +195,29 @@ describe('Portfolio', () => {
       name: 'Passer en français'
     }))
 
-    expect(await screen.findByText('Génie logiciel et IA')).toBeInTheDocument()
+    expect(
+      await screen.findByText('Génie logiciel et IA')
+    ).toBeInTheDocument()
+  })
+
+  it('displays Papertrail in French', async () => {
+    await i18n.changeLanguage('fr')
+
+    const user = userEvent.setup()
+    render(<Projects />)
+
+    const card = getProjectCard('Papertrail')
+
+    expect(
+      card.getByText(/Une plateforme intelligente de classification documentaire/)
+    ).toBeInTheDocument()
+
+    await user.click(card.getByRole('button', {
+      name: 'Voir les détails'
+    }))
+
+    expect(
+      card.getByText('Adaptation de DistilBERT avec LoRA')
+    ).toBeInTheDocument()
   })
 })
