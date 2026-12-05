@@ -65,7 +65,14 @@
     "Databases": "Bases de données",
     "Testing & Development Tools": "Tests et outils de développement",
     "Machine Learning & Deep Learning": "Apprentissage automatique et profond",
-    "MLOps & Document Processing": "MLOps et traitement documentaire"
+    "MLOps & Document Processing": "MLOps et traitement documentaire",
+    "AI & Machine Learning": "IA et apprentissage automatique",
+    "Frontend & Mobile": "Développement frontend et mobile",
+    "Backend & Databases": "Backend et bases de données",
+    "Languages & Web": "Langages et Web",
+    "Full-Stack Development": "Développement full-stack",
+    "Databases & Storage": "Bases de données et stockage",
+    "MLOps & Testing": "MLOps et tests"
   },
   "extra": {
     "features": "Fonctionnalités principales",

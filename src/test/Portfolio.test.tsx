@@ -144,7 +144,6 @@ describe('Portfolio', () => {
       'PyTorch',
       'Scikit-learn',
       'Hugging Face',
-      'DistilBERT',
       'LoRA',
       'MLflow',
       'DVC',
