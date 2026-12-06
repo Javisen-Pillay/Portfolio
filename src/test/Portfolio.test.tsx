@@ -87,25 +87,47 @@ describe('Portfolio', () => {
     expect(screen.getByText('Python')).toBeInTheDocument()
   })
 
-  it('displays machine learning and MLOps skills', () => {
+  it('displays machine learning and MLOps skills', async () => {
+    const user = userEvent.setup()
     render(<Skills />)
 
-    const skills = [
+    const aiButton = screen.getByRole('button', {
+      name: 'AI & ML'
+    })
+
+    await user.click(aiButton)
+
+    expect(aiButton).toHaveAttribute('aria-pressed', 'true')
+
+    for (const skill of [
       'PyTorch',
       'Scikit-learn',
       'Hugging Face',
-      'LoRA',
+      'LangGraph',
+      'LoRA'
+    ]) {
+      expect(screen.getByText(skill)).toBeInTheDocument()
+    }
+
+    const mlopsButton = screen.getByRole('button', {
+      name: 'MLOps & Testing'
+    })
+
+    await user.click(mlopsButton)
+
+    expect(mlopsButton).toHaveAttribute('aria-pressed', 'true')
+    expect(aiButton).toHaveAttribute('aria-pressed', 'false')
+
+    for (const skill of [
       'MLflow',
       'DVC',
       'Optuna',
-      'Tesseract OCR',
-      'Pandas',
-      'NumPy',
-    ]
-
-    for (const skill of skills) {
+      'DeepEval'
+    ]) {
       expect(screen.getByText(skill)).toBeInTheDocument()
     }
+
+    expect(screen.queryByText('PyTorch')).not.toBeInTheDocument()
   })
 
   it('displays skills without a search bar', () => {
