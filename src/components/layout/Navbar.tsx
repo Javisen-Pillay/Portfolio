@@ -1,12 +1,7 @@
 import { useState } from 'react'
-import { Moon, Sun, Menu, X } from 'lucide-react'
+import { Menu, X } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import LanguageSwitch from '../ui/LanguageSwitch'
-
-interface NavbarProps {
-  theme: 'light' | 'dark'
-  toggleTheme: () => void
-}
 
 const links = [
   { key: 'experience', href: '#experience' },
@@ -15,10 +10,7 @@ const links = [
   { key: 'contact', href: '#contact' },
 ]
 
-export default function Navbar({
-  theme,
-  toggleTheme,
-}: NavbarProps) {
+export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false)
   const { t, i18n } = useTranslation()
   const isFrench = i18n.language.startsWith('fr')
@@ -44,18 +36,6 @@ export default function Navbar({
 
         <div className="flex items-center gap-3">
           <LanguageSwitch />
-
-          <button
-            onClick={toggleTheme}
-            aria-label={isFrench
-              ? 'Changer le thème'
-              : 'Change theme'}
-            className="rounded-lg border border-[var(--border)] p-2.5 hover:text-[var(--accent)]"
-          >
-            {theme === 'dark'
-              ? <Sun size={18} />
-              : <Moon size={18} />}
-          </button>
 
           <button
             onClick={() => setMenuOpen(!menuOpen)}

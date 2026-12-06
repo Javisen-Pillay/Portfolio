@@ -1,9 +1,9 @@
+import indexHtml from '../../index.html?raw'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import {
   render,
   screen,
   fireEvent,
-  renderHook,
   act,
 } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
@@ -13,18 +13,16 @@ import Navbar from '../components/layout/Navbar'
 import Footer from '../components/layout/Footer'
 import Contact from '../components/sections/Contact'
 import DeveloperLaptop from '../components/ui/DeveloperLaptop'
-import { useTheme } from '../hooks/useTheme'
 import { profile } from '../data/profile'
 
 beforeEach(async () => {
   localStorage.clear()
-  document.documentElement.classList.remove('dark')
   await i18n.changeLanguage('en')
 })
 
 describe('Navigation', () => {
   it('displays navigation links', () => {
-    render(<Navbar theme="dark" toggleTheme={vi.fn()} />)
+    render(<Navbar />)
 
     expect(screen.getByRole('link', {
       name: 'Projects'
@@ -34,7 +32,7 @@ describe('Navigation', () => {
   it('opens and closes the mobile menu', async () => {
     const user = userEvent.setup()
 
-    render(<Navbar theme="dark" toggleTheme={vi.fn()} />)
+    render(<Navbar />)
 
     const menu = screen.getByRole('button', {
       name: 'Navigation menu'
@@ -52,7 +50,7 @@ describe('Navigation', () => {
   it('closes the mobile menu after selecting a link', async () => {
     const user = userEvent.setup()
 
-    render(<Navbar theme="dark" toggleTheme={vi.fn()} />)
+    render(<Navbar />)
 
     const menu = screen.getByRole('button', {
       name: 'Navigation menu'
@@ -69,67 +67,35 @@ describe('Navigation', () => {
     expect(menu).toHaveAttribute('aria-expanded', 'false')
   })
 
-  it('calls the theme toggle', async () => {
-    const user = userEvent.setup()
-    const toggle = vi.fn()
+  it('does not display a theme toggle', () => {
+    render(<Navbar />)
 
-    render(<Navbar theme="light" toggleTheme={toggle} />)
-
-    await user.click(screen.getByRole('button', {
+    expect(screen.queryByRole('button', {
       name: 'Change theme'
-    }))
-
-    expect(toggle).toHaveBeenCalledOnce()
+    })).not.toBeInTheDocument()
   })
 
   it('translates navigation into French', async () => {
     await i18n.changeLanguage('fr')
 
-    render(<Navbar theme="dark" toggleTheme={vi.fn()} />)
+    render(<Navbar />)
 
     expect(screen.getByText('Projets')).toBeInTheDocument()
 
     expect(screen.getByRole('button', {
-      name: 'Changer le thème'
+      name: 'Menu de navigation'
     })).toBeInTheDocument()
   })
 })
 
-describe('Theme management', () => {
-  it('defaults to dark mode', () => {
-    const { result } = renderHook(() => useTheme())
+describe('Dark mode', () => {
+  it('configures dark mode in the HTML document', () => {
+    const html = new DOMParser().parseFromString(
+      indexHtml,
+      'text/html'
+    )
 
-    expect(result.current.theme).toBe('dark')
-    expect(document.documentElement).toHaveClass('dark')
-  })
-
-  it('switches between dark and light', () => {
-    const { result } = renderHook(() => useTheme())
-
-    act(() => result.current.toggleTheme())
-
-    expect(result.current.theme).toBe('light')
-    expect(document.documentElement).not.toHaveClass('dark')
-
-    act(() => result.current.toggleTheme())
-
-    expect(result.current.theme).toBe('dark')
-  })
-
-  it('saves the selected theme', () => {
-    const { result } = renderHook(() => useTheme())
-
-    act(() => result.current.toggleTheme())
-
-    expect(localStorage.getItem('portfolio-theme')).toBe('light')
-  })
-
-  it('restores a saved theme', () => {
-    localStorage.setItem('portfolio-theme', 'light')
-
-    const { result } = renderHook(() => useTheme())
-
-    expect(result.current.theme).toBe('light')
+    expect(html.documentElement.classList.contains('dark')).toBe(true)
   })
 })
 

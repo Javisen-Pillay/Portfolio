@@ -56,59 +56,9 @@ describe('Portfolio', () => {
     })).toBeInTheDocument()
   })
 
-  it('filters AI projects', async () => {
-    const user = userEvent.setup()
-    render(<Projects />)
 
-    await user.click(screen.getByRole('button', {
-      name: 'AI'
-    }))
 
-    expect(screen.getByText('TripPlanner')).toBeInTheDocument()
-    expect(screen.getByText('Papertrail')).toBeInTheDocument()
-  })
 
-  it('filters machine learning projects', async () => {
-    const user = userEvent.setup()
-    render(<Projects />)
-
-    await user.click(screen.getByRole('button', {
-      name: 'Machine Learning'
-    }))
-
-    expect(screen.getByText('Papertrail')).toBeInTheDocument()
-    expect(screen.queryByText('TripPlanner')).not.toBeInTheDocument()
-  })
-
-  it('expands project details', async () => {
-    const user = userEvent.setup()
-    render(<Projects />)
-
-    const card = getProjectCard('TripPlanner')
-
-    await user.click(card.getByRole('button', {
-      name: /view details/i
-    }))
-
-    expect(card.getByText('Key Features')).toBeInTheDocument()
-  })
-
-  it('expands Papertrail project details', async () => {
-    const user = userEvent.setup()
-    render(<Projects />)
-
-    const card = getProjectCard('Papertrail')
-
-    await user.click(card.getByRole('button', {
-      name: /view details/i
-    }))
-
-    expect(card.getByText('Key Features')).toBeInTheDocument()
-
-    expect(
-      card.getByText('DistilBERT fine-tuning with LoRA')
-    ).toBeInTheDocument()
-  })
 
   it('provides a live demo link', () => {
     render(<Projects />)
@@ -158,26 +108,15 @@ describe('Portfolio', () => {
     }
   })
 
-  it('searches technical skills', async () => {
-    const user = userEvent.setup()
+  it('displays skills without a search bar', () => {
     render(<Skills />)
 
-    await user.type(screen.getByRole('searchbox'), 'Python')
+    expect(
+      screen.queryByRole('searchbox')
+    ).not.toBeInTheDocument()
 
     expect(screen.getByText('Python')).toBeInTheDocument()
-    expect(screen.queryByText('Java')).not.toBeInTheDocument()
-  })
-
-  it('handles empty search results', async () => {
-    const user = userEvent.setup()
-    render(<Skills />)
-
-    await user.type(
-      screen.getByRole('searchbox'),
-      'unknowntechnology'
-    )
-
-    expect(screen.getByRole('status')).toBeInTheDocument()
+    expect(screen.getByText('Java')).toBeInTheDocument()
   })
 
   it('switches to French', async () => {
@@ -199,24 +138,61 @@ describe('Portfolio', () => {
     ).toBeInTheDocument()
   })
 
+
+  it('displays both projects without filters', () => {
+    render(<Projects />)
+
+    expect(getProjectCard('TripPlanner')).toBeDefined()
+    expect(getProjectCard('Papertrail')).toBeDefined()
+
+    expect(screen.queryByRole('button', {
+      name: 'AI'
+    })).not.toBeInTheDocument()
+  })
+
+  it('displays projects without expandable details', () => {
+    render(<Projects />)
+
+    expect(screen.queryByRole('button', {
+      name: /view details/i
+    })).not.toBeInTheDocument()
+  })
+
+  it('provides source code links for both projects', () => {
+    render(<Projects />)
+
+    expect(getProjectCard('TripPlanner').getByRole('link', {
+      name: /source code/i
+    })).toHaveAttribute(
+      'href',
+      'https://github.com/Javisen-Pillay/trip-planner'
+    )
+
+    expect(getProjectCard('Papertrail').getByRole('link', {
+      name: /source code/i
+    })).toHaveAttribute(
+      'href',
+      'https://github.com/Javisen-Pillay/-Papertrail'
+    )
+  })
+
   it('displays Papertrail in French', async () => {
     await i18n.changeLanguage('fr')
-
-    const user = userEvent.setup()
     render(<Projects />)
 
     const card = getProjectCard('Papertrail')
 
-    expect(
-      card.getByText(/Une plateforme intelligente de classification documentaire/)
-    ).toBeInTheDocument()
+    expect(card.getByText(
+      /Une plateforme intelligente de classification documentaire/
+    )).toBeInTheDocument()
 
-    await user.click(card.getByRole('button', {
-      name: 'Voir les détails'
-    }))
+    expect(card.getByRole('link', {
+      name: 'Code source'
+    })).toBeInTheDocument()
 
-    expect(
-      card.getByText('Adaptation de DistilBERT avec LoRA')
-    ).toBeInTheDocument()
+    expect(card.getByRole('link', {
+      name: 'Démo en ligne'
+    })).toBeInTheDocument()
   })
+
 })
